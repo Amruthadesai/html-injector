@@ -1,0 +1,182 @@
+/* ===========================================================
+   HTML Injector - style kit
+   Paste this whole file into the "Extra CSS" box of ONE rule:
+       Rule name            : Injector styles
+       Run on URLs matching : *
+       Target element       : (leave empty)
+       HTML to add          : (leave empty)
+       Extra CSS            : this file
+   Save it. Every element snippet in elements.md then needs
+   HTML only - the styling comes from here.
+   =========================================================== */
+
+:root {
+  --hi-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --hi-accent: #4f46e5;
+  --hi-accent-dark: #4338ca;
+  --hi-ink: #1f2330;
+  --hi-muted: #5b6472;
+  --hi-line: #dfe3ea;
+  --hi-surface: #ffffff;
+}
+
+[data-html-injector] { box-sizing: border-box; font-family: var(--hi-font); }
+[data-html-injector] *, [data-html-injector] *::before, [data-html-injector] *::after { box-sizing: border-box; }
+
+/* ---------- buttons ---------- */
+
+.hi-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 10px 16px; border: 0; border-radius: 999px;
+  background: var(--hi-accent); color: #fff !important;
+  font: 600 14px/1 var(--hi-font); text-decoration: none !important;
+  cursor: pointer; white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(17, 24, 39, .25);
+  transition: background .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+.hi-btn:hover { background: var(--hi-accent-dark); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(17, 24, 39, .3); }
+.hi-btn:active { transform: translateY(0); }
+.hi-btn:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
+
+.hi-btn--ghost {
+  background: var(--hi-surface); color: var(--hi-accent) !important;
+  border: 1.5px solid var(--hi-accent); box-shadow: none;
+}
+.hi-btn--ghost:hover { background: #eef2ff; }
+
+.hi-btn--sm { padding: 6px 12px; font-size: 12px; }
+
+.hi-btn--float { position: fixed; right: 20px; bottom: 20px; z-index: 2147483000; }
+
+.hi-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+.hi-row.hi-row--float { position: fixed; right: 20px; bottom: 20px; z-index: 2147483000; margin: 0; }
+
+/* ---------- top banner ---------- */
+
+.hi-banner {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 10px 16px; background: #111827; color: #f3f4f6;
+  font: 500 13px/1.4 var(--hi-font); position: relative; z-index: 2147482000;
+}
+.hi-banner a { color: #a5b4fc !important; text-decoration: underline; }
+.hi-banner strong { color: #fff; }
+.hi-banner--fixed { position: fixed; top: 0; left: 0; right: 0; }
+
+/* ---------- note / callout ---------- */
+
+.hi-note {
+  display: block; margin: 14px 0; padding: 12px 14px;
+  border-left: 4px solid var(--hi-accent); border-radius: 8px;
+  background: #eef2ff; color: var(--hi-ink);
+  font: 400 13px/1.55 var(--hi-font);
+}
+.hi-note strong { display: block; margin-bottom: 3px; font-size: 13px; }
+.hi-note--warn { background: #fff7ed; border-left-color: #ea580c; }
+.hi-note--ok   { background: #ecfdf5; border-left-color: #059669; }
+.hi-note--stop { background: #fef2f2; border-left-color: #dc2626; }
+
+/* ---------- badge ---------- */
+
+.hi-badge {
+  display: inline-block; padding: 2px 9px; border-radius: 999px;
+  background: var(--hi-accent); color: #fff !important;
+  font: 700 11px/1.7 var(--hi-font); text-transform: uppercase; letter-spacing: .04em;
+  vertical-align: middle; text-decoration: none !important;
+}
+.hi-badge--warn { background: #ea580c; }
+.hi-badge--ok   { background: #059669; }
+.hi-badge--grey { background: #6b7280; }
+
+/* ---------- card / link panel ---------- */
+
+.hi-card {
+  display: block; padding: 14px; border: 1px solid var(--hi-line); border-radius: 12px;
+  background: var(--hi-surface); color: var(--hi-ink);
+  font: 400 13px/1.5 var(--hi-font); box-shadow: 0 4px 16px rgba(17, 24, 39, .08);
+  max-width: 320px;
+}
+.hi-card__title { margin: 0 0 8px; font: 600 14px/1.3 var(--hi-font); color: var(--hi-ink); }
+.hi-card__links { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.hi-card__links a { color: var(--hi-accent) !important; text-decoration: none !important; font-weight: 500; }
+.hi-card__links a:hover { text-decoration: underline !important; }
+.hi-card--float { position: fixed; right: 20px; bottom: 20px; z-index: 2147483000; }
+
+/* ---------- divider with label ---------- */
+
+.hi-divider {
+  display: flex; align-items: center; gap: 10px; margin: 20px 0;
+  font: 600 11px/1 var(--hi-font); text-transform: uppercase; letter-spacing: .08em;
+  color: var(--hi-muted);
+}
+.hi-divider::before, .hi-divider::after { content: ""; flex: 1; height: 1px; background: var(--hi-line); }
+
+/* ---------- key / value table ---------- */
+
+.hi-table {
+  border-collapse: collapse; width: 100%; max-width: 480px; margin: 14px 0;
+  font: 400 13px/1.5 var(--hi-font); color: var(--hi-ink); background: var(--hi-surface);
+}
+.hi-table th, .hi-table td { padding: 7px 10px; border: 1px solid var(--hi-line); text-align: left; }
+.hi-table th { background: #f6f7fa; font-weight: 600; width: 40%; }
+
+/* ---------- collapsible (no JavaScript needed) ---------- */
+
+.hi-accordion {
+  display: block; margin: 14px 0; padding: 10px 14px;
+  border: 1px solid var(--hi-line); border-radius: 10px;
+  background: var(--hi-surface); color: var(--hi-ink);
+  font: 400 13px/1.55 var(--hi-font);
+}
+.hi-accordion > summary {
+  cursor: pointer; font-weight: 600; list-style: none; outline: none;
+  display: flex; align-items: center; gap: 8px;
+}
+.hi-accordion > summary::-webkit-details-marker { display: none; }
+.hi-accordion > summary::before { content: "\25B8"; color: var(--hi-accent); transition: transform .15s ease; }
+.hi-accordion[open] > summary::before { transform: rotate(90deg); }
+.hi-accordion > summary + * { margin-top: 8px; }
+
+/* ---------- checklist ---------- */
+
+.hi-list { margin: 14px 0; padding: 0; list-style: none; font: 400 13px/1.7 var(--hi-font); color: var(--hi-ink); }
+.hi-list li { display: flex; gap: 8px; align-items: flex-start; }
+.hi-list li::before { content: "\2713"; color: #059669; font-weight: 700; }
+.hi-list li.hi-todo::before { content: "\25CB"; color: var(--hi-muted); }
+
+/* ---------- static progress bar ---------- */
+
+.hi-bar {
+  display: block; height: 8px; width: 100%; max-width: 320px; margin: 12px 0;
+  background: #e5e7eb; border-radius: 999px; overflow: hidden;
+}
+.hi-bar__fill { display: block; height: 100%; background: var(--hi-accent); border-radius: 999px; }
+
+/* ---------- edge tab ---------- */
+
+.hi-sidetab {
+  position: fixed; right: 0; top: 40%; z-index: 2147483000;
+  padding: 10px 8px; border-radius: 8px 0 0 8px;
+  background: var(--hi-accent); color: #fff !important;
+  font: 600 12px/1 var(--hi-font); text-decoration: none !important;
+  writing-mode: vertical-rl; letter-spacing: .05em;
+  box-shadow: -2px 2px 10px rgba(17, 24, 39, .25);
+}
+.hi-sidetab:hover { background: var(--hi-accent-dark); }
+
+/* ---------- embed / image ---------- */
+
+.hi-embed { display: block; width: 100%; max-width: 560px; aspect-ratio: 16 / 9; border: 1px solid var(--hi-line); border-radius: 10px; margin: 14px 0; }
+.hi-logo { display: block; max-width: 140px; height: auto; margin: 12px 0; }
+.hi-logo--float { position: fixed; left: 16px; bottom: 16px; z-index: 2147483000; opacity: .85; }
+
+/* ---------- back to top ---------- */
+
+.hi-top {
+  position: fixed; right: 20px; bottom: 20px; z-index: 2147483000;
+  width: 42px; height: 42px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #111827; color: #fff !important;
+  font: 700 16px/1 var(--hi-font); text-decoration: none !important;
+  box-shadow: 0 2px 10px rgba(17, 24, 39, .3);
+}
+.hi-top:hover { background: #000; }

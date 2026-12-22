@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HTML Injector</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1f2330;
+    --muted: #6b7280;
+    --line: #e4e7ee;
+    --field: #f7f8fb;
+    --accent: #4f46e5;
+    --accent-fg: #ffffff;
+    --danger: #b42318;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171a21;
+      --fg: #e8eaf0;
+      --muted: #9aa1ae;
+      --line: #2b303b;
+      --field: #1f232c;
+      --accent: #6366f1;
+      --danger: #f87171;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; width: 400px; max-height: 580px; overflow-y: auto;
+    background: var(--bg); color: var(--fg);
+    font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  header {
+    display: flex; align-items: center; gap: 8px;
+    padding: 12px 14px; border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; background: var(--bg); z-index: 2;
+  }
+  header h1 { font-size: 14px; margin: 0; font-weight: 600; }
+  header .url { color: var(--muted); font-size: 11px; margin-left: auto; max-width: 180px;
+                overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dot { width: 10px; height: 10px; border-radius: 3px; background: var(--accent); }
+  section { padding: 12px 14px; }
+  label { display: block; font-size: 11px; font-weight: 600; color: var(--muted);
+          text-transform: uppercase; letter-spacing: .04em; margin: 10px 0 4px; }
+  label:first-child { margin-top: 0; }
+  input, select, textarea {
+    width: 100%; padding: 7px 8px; font: inherit; color: var(--fg);
+    background: var(--field); border: 1px solid var(--line); border-radius: 6px;
+  }
+  textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .hint { color: var(--muted); font-size: 11px; margin-top: 4px; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  .row > * { flex: 1; }
+  .check { display: flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 12px; color: var(--fg); }
+  .check input { width: auto; flex: none; }
+  .buttons { display: flex; gap: 8px; margin-top: 14px; }
+  button {
+    flex: 1; padding: 8px 10px; font: inherit; font-weight: 600; cursor: pointer;
+    border-radius: 6px; border: 1px solid var(--line); background: var(--field); color: var(--fg);
+  }
+  button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+  button:hover { filter: brightness(1.06); }
+  #status { min-height: 16px; margin-top: 8px; font-size: 11px; color: var(--muted); }
+  #status.error { color: var(--danger); }
+  .rules { border-top: 1px solid var(--line); }
+  .rules h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .04em;
+              color: var(--muted); margin: 0 0 8px; }
+  .rule { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+  .rule:last-child { border-bottom: 0; }
+  .rule .meta { flex: 1; min-width: 0; }
+  .rule .name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rule .where { color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rule button { flex: none; padding: 4px 8px; font-size: 11px; font-weight: 500; }
+  .rule input[type=checkbox] { flex: none; }
+  .empty { color: var(--muted); font-size: 12px; }
+  .starter { border-bottom: 1px solid var(--line); background: var(--field); }
+  .starter select { background: var(--bg); font-weight: 500; }
+  #starterHint { min-height: 15px; }
+</style>
+</head>
+<body>
+  <header>
+    <span class="dot"></span>
+    <h1>HTML Injector</h1>
+    <span class="url" id="currentUrl"></span>
+  </header>
+
+  <section class="starter">
+    <label for="starter">Start from a ready-made element</label>
+    <select id="starter">
+      <option value="">Choose an element&hellip;</option>
+    </select>
+    <div class="hint" id="starterHint">Fills in the form below. The shared style rule is saved for you automatically.</div>
+  </section>
+
+  <section>
+    <label for="name">Rule name</label>
+    <input id="name" type="text" placeholder="My banner">
+
+    <label for="match">Run on URLs matching</label>
+    <input id="match" type="text" placeholder="https://example.com/*">
+    <div class="hint">Use <code>*</code> as a wildcard. <code>*</code> alone means every page.</div>
+
+    <label for="selector">Target element (CSS selector)</label>
+    <input id="selector" type="text" placeholder="body">
+    <div class="hint">Leave empty for <code>body</code>.</div>
+
+    <label for="position">Where to put it</label>
+    <select id="position">
+      <option value="append">Inside the target, at the end</option>
+      <option value="prepend">Inside the target, at the start</option>
+      <option value="before">Just before the target</option>
+      <option value="after">Just after the target</option>
+      <option value="replace">Replace the target</option>
+    </select>
+
+    <label for="html">HTML to add</label>
+    <textarea id="html" rows="5" placeholder="&lt;div class=&quot;my-note&quot;&gt;Hello&lt;/div&gt;"></textarea>
+
+    <label for="css">Extra CSS (optional)</label>
+    <textarea id="css" rows="3" placeholder=".my-note { padding: 8px; background: gold; }"></textarea>
+
+    <div class="check">
+      <input id="allMatches" type="checkbox">
+      <label for="allMatches" style="margin:0;text-transform:none;letter-spacing:0;font-size:12px;color:var(--fg)">Apply to every matching element (not just the first)</label>
+    </div>
+
+    <div class="buttons">
+      <button id="preview">Try it now</button>
+      <button id="save" class="primary">Save rule</button>
+    </div>
+    <div class="buttons">
+      <button id="reset">Clear form</button>
+    </div>
+    <div id="status"></div>
+  </section>
+
+  <section class="rules">
+    <h2>Saved rules</h2>
+    <div id="rulesList"></div>
+  </section>
+
+  <script src="library.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
